@@ -1,0 +1,8 @@
+group_key,assignment_group,region,support_tier
+GRP01,Service Desk L1,India,1
+GRP02,Service Desk L1,Malaysia,1
+GRP03,Infrastructure L2,India,2
+GRP04,Applications L2,India,2
+GRP05,Applications L2,Malaysia,2
+GRP06,Security Operations,India,2
+GRP07,Platform Engineering L3,India,3

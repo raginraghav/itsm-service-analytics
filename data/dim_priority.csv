@@ -1,0 +1,5 @@
+priority_key,priority,response_sla_hours,resolution_sla_hours
+P1,Critical,0.25,4
+P2,High,1,8
+P3,Medium,4,24
+P4,Low,8,72

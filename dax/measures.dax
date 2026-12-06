@@ -1,0 +1,83 @@
+// ITSM Service Analytics: core measures
+// Put these in a dedicated _Measures table. Display folders shown in comments.
+
+// ---------- Volume ----------
+Tickets Opened = COUNTROWS ( fact_ticket )
+
+Tickets Closed =
+CALCULATE ( [Tickets Opened], fact_ticket[status] = "Closed" )
+
+Open Backlog =
+CALCULATE ( [Tickets Opened], fact_ticket[status] <> "Closed" )
+
+Tickets Opened PM =
+CALCULATE ( [Tickets Opened], DATEADD ( dim_date[date], -1, MONTH ) )
+
+Tickets Opened MoM % =
+DIVIDE ( [Tickets Opened] - [Tickets Opened PM], [Tickets Opened PM] )
+
+// ---------- Service levels ----------
+Response SLA % =
+DIVIDE (
+    CALCULATE ( [Tickets Opened], fact_ticket[response_sla_met] = 1 ),
+    [Tickets Opened]
+)
+
+Resolution SLA % =
+DIVIDE (
+    CALCULATE ( [Tickets Closed], fact_ticket[resolution_sla_met] = 1 ),
+    [Tickets Closed]
+)
+
+Resolution SLA Breaches =
+CALCULATE ( [Tickets Closed], fact_ticket[resolution_sla_met] = 0 )
+
+// ---------- Speed ----------
+Avg Resolution Hours =
+AVERAGE ( fact_ticket[resolution_hours] )
+
+Median Resolution Hours =
+MEDIAN ( fact_ticket[resolution_hours] )
+
+P90 Resolution Hours =
+PERCENTILE.INC ( fact_ticket[resolution_hours], 0.9 )
+
+// ---------- Quality ----------
+First Contact Resolution % =
+DIVIDE (
+    CALCULATE ( [Tickets Closed], fact_ticket[first_contact_resolution] = 1 ),
+    [Tickets Closed]
+)
+
+Reopen Rate % =
+DIVIDE (
+    CALCULATE ( [Tickets Closed], fact_ticket[reopened] = 1 ),
+    [Tickets Closed]
+)
+
+Avg Reassignments =
+AVERAGE ( fact_ticket[reassignment_count] )
+
+// ---------- Customer ----------
+Avg CSAT =
+AVERAGE ( fact_ticket[csat_score] )
+
+CSAT Response Rate % =
+DIVIDE (
+    COUNT ( fact_ticket[csat_score] ),
+    [Tickets Closed]
+)
+
+// ---------- Visual helpers ----------
+SLA Status Colour =
+VAR s = [Resolution SLA %]
+RETURN
+    SWITCH ( TRUE (),
+        ISBLANK ( s ), BLANK (),
+        s >= 0.85, "#2E7D32",
+        s >= 0.75, "#F59E0B",
+        "#C62828"
+    )
+
+Backlog Title =
+"Open backlog: " & FORMAT ( [Open Backlog], "#,0" ) & " tickets"

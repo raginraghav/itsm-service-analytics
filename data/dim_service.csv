@@ -1,0 +1,9 @@
+service_key,service,service_line
+SVC01,Email & Collaboration,End User
+SVC02,Network & VPN,Infrastructure
+SVC03,ERP Application,Business Apps
+SVC04,CRM Application,Business Apps
+SVC05,Laptop & Desktop,End User
+SVC06,Identity & Access,Security
+SVC07,Database Platform,Infrastructure
+SVC08,Cloud Hosting,Infrastructure
